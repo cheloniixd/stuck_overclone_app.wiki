@@ -33,7 +33,7 @@
 - `author_id` references `users`
 - index on `author_id`
 - `belongs_to user`
-- `has_many answers
+- `has_many answers`
 
 
 ## `answers`
