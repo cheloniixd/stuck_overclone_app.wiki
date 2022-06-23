@@ -33,6 +33,7 @@
 - `author_id` references `users`
 - index on `author_id`
 - `belongs_to user`
+- `has_many answers
 
 
 ## `answers`
@@ -51,6 +52,8 @@
 - index on `[:question_id, :author_id], unique: true`
 - `belongs_to question`
 - `belongs_to user`
+- `has_many upvotes`
+- `has_many downvotes`
 
 
 ## `upvotes`
