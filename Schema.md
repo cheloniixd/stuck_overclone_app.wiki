@@ -32,7 +32,7 @@
 
 - `author_id` references `users`
 - index on `author_id`
-- `belongs_to author`
+- `belongs_to user`
 
 
 ## `answers`
