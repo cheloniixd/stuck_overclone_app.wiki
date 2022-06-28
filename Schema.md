@@ -16,8 +16,8 @@
 - index on `session_token, unique: true`
 - `has_many questions`
 - `has_many answers`
-- `has_many upvotes`
-- `has_many downvotes`
+- `has_many votes`
+- `has_many comments`
 
 
 ## `questions`
@@ -34,8 +34,13 @@
 - `author_id` references `users`
 - `parent_question_id` references `questions`
 - index on `author_id`
+- index on `parent_question_id`
 - `belongs_to author`
+- `belongs_to parent_question`
 - `has_many answers`
+- `has_many questions`
+- `has_many comments`
+- `has_many votes`
 
 
 ## `answers`
@@ -54,10 +59,25 @@
 - `parent_answer_id` references `answers`
 - index on `[:question_id, :author_id, :parent_answer_id], unique: true`
 - `belongs_to question`
-- `belongs_to user`
-- `has_many upvotes`
-- `has_many downvotes`
+- `belongs_to author`
+- `has_many votes`
+- `has_many comments`
 
+
+## `comments`
+| column name        | data type | details                        |
+|:-------------------|:---------:|:-------------------------------|
+| `id`               | integer   | not null, primary key          |
+| `body`             | text      | not null                       |
+| `commenter_id`     | integer   | not null, indexed, foreign key |
+| `question_id`      | integer   | not null, indexed, foreign key |
+| `parent_comment_id`| integer   | indexed, foreign key           |
+| `created_at`       | datetime  | not null                       |
+| `updated_at`       | datetime  | not null                       |
+
+- `commenter_id` references `users`
+- `parent_comment_id` references `comments`
+- `index` on `commenter_id`
 
 ## `votes`
 | column name       | data type | details                        |
