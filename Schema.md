@@ -16,8 +16,8 @@
 - index on `session_token, unique: true`
 - `has_many questions`
 - `has_many answers`
-- `has_many votes`
 - `has_many comments`
+- `has_many votes`
 
 
 ## `questions`
@@ -50,18 +50,16 @@
 | `body`            | text      | not null                       |
 | `author_id`       | integer   | not null, indexed, foreign key |
 | `question_id`     | integer   | not null, indexed, foreign key |
-| `parent_answer_id`| integer   | indexed, foreign key           |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 - `author_id` references `users`
 - `question_id` references `questions`
-- `parent_answer_id` references `answers`
-- index on `[:question_id, :author_id, :parent_answer_id], unique: true`
-- `belongs_to question`
+- index on `[:question_id, :author_id], unique: true`
 - `belongs_to author`
-- `has_many votes`
+- `belongs_to question`
 - `has_many comments`
+- `has_many votes`
 
 
 ## `comments`
@@ -92,14 +90,17 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `voter_id`        | integer   | not null, indexed, foreign key |
+| `question_id      | integer   | not null, indexed, foreign key |
 | `answer_id`       | integer   | not null, indexed, foreign key |
 | `vote`            | boolean   | not null                       |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 - `voter_id` references `users`
+- `question_id` references `questions`
 - `answer_id` references `answers`
 - `vote` is `true` for an upvote and `false` for a downvote
-- index on `[:answer_id, :voter_id], unique: true`
-- `belongs_to answer`
+- index on `[:voter_id, :question_id, :answer_id], unique: true`
 - `belongs_to user`
+- `belongs_to question`
+- `belongs_to answer`
