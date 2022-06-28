@@ -25,7 +25,7 @@
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `title`              | string    | not null                       |
-| `body`               | string    | not null                       |
+| `body`               | text      | not null                       |
 | `author_id`          | integer   | not null, indexed, foreign key |
 | `parent_question_id` | integer   | indexed, foreign key           |
 | `created_at`         | datetime  | not null                       |
@@ -42,7 +42,7 @@
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `body`            | string    | not null                       |
+| `body`            | text      | not null                       |
 | `author_id`       | integer   | not null, indexed, foreign key |
 | `question_id`     | integer   | not null, indexed, foreign key |
 | `parent_answer_id`| integer   | indexed, foreign key           |
