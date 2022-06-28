@@ -24,15 +24,17 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
+| `title`              | string    | not null                       |
 | `body`               | string    | not null                       |
-| `code`               | string    | not null                       |
 | `author_id`          | integer   | not null, indexed, foreign key |
+| `parent_question_id` | integer   | indexed, foreign key           |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
 - `author_id` references `users`
+- `parent_question_id` references `questions`
 - index on `author_id`
-- `belongs_to user`
+- `belongs_to author`
 - `has_many answers`
 
 
@@ -41,48 +43,35 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `body`            | string    | not null                       |
-| `code`            | string    | not null                       |
 | `author_id`       | integer   | not null, indexed, foreign key |
-| `question_id`     | integer   | not null, indexed, foreign key |             
+| `question_id`     | integer   | not null, indexed, foreign key |
+| `parent_answer_id`| integer   | indexed, foreign key           |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 - `author_id` references `users`
 - `question_id` references `questions`
-- index on `[:question_id, :author_id], unique: true`
+- `parent_answer_id` references `answers`
+- index on `[:question_id, :author_id, :parent_answer_id], unique: true`
 - `belongs_to question`
 - `belongs_to user`
 - `has_many upvotes`
 - `has_many downvotes`
 
 
-## `upvotes`
+## `votes`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `answer_id`       | integer   | not null, indexed, foreign key |             
+| `voter_id`        | integer   | not null, indexed, foreign key |
+| `answer_id`       | integer   | not null, indexed, foreign key |
+| `vote`            | boolean   | not null                       |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-- `user_id` references `users`  
+- `voter_id` references `users`
 - `answer_id` references `answers`
-- index on `[:answer_id, :user_id], unique: true`
-- `belongs_to answer`
-- `belongs_to user`
-
-
-## `downvotes`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `answer_id`       | integer   | not null, indexed, foreign key |             
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
-
-- `user_id` references `users`
-- `answer_id` references `answers`
-- index on `[:answer_id, :user_id], unique: true`
+- `vote` is `true` for an upvote and `false` for a downvote
+- index on `[:answer_id, :voter_id], unique: true`
 - `belongs_to answer`
 - `belongs_to user`
