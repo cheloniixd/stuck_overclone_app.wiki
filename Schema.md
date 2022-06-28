@@ -71,13 +71,21 @@
 | `body`             | text      | not null                       |
 | `commenter_id`     | integer   | not null, indexed, foreign key |
 | `question_id`      | integer   | not null, indexed, foreign key |
+| `answer_id`        | integer   | not null, indexed, foreign key |
 | `parent_comment_id`| integer   | indexed, foreign key           |
 | `created_at`       | datetime  | not null                       |
 | `updated_at`       | datetime  | not null                       |
 
 - `commenter_id` references `users`
+- `question_id` references `questions`
+- `answer_id` references `answers`
 - `parent_comment_id` references `comments`
 - `index` on `commenter_id`
+- `belongs_to question`
+- `belongs_to answer`
+- `belongs_to comment`
+- `has_many comments`
+
 
 ## `votes`
 | column name       | data type | details                        |
