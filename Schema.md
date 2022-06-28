@@ -37,8 +37,8 @@
 - index on `parent_question_id`
 - `belongs_to author`
 - `belongs_to question`
-- `has_many answers`
 - `has_many questions`
+- `has_many answers`
 - `has_many comments`
 - `has_many votes`
 
