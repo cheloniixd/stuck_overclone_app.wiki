@@ -87,7 +87,7 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `voter_id`        | integer   | not null, indexed, foreign key |
-| `question_id      | integer   | not null, indexed, foreign key |
+| `question_id`      | integer   | not null, indexed, foreign key |
 | `answer_id`       | integer   | not null, indexed, foreign key |
 | `vote`            | boolean   | not null                       |
 | `created_at`      | datetime  | not null                       |
