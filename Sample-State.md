@@ -17,6 +17,7 @@
       }
     },
 
+
     questions: {
       1: {
         id: 1,
@@ -42,6 +43,7 @@
       }
     },
 
+
     answers: {
       1: {
         id: 1,
@@ -54,6 +56,7 @@
       }
     },
 
+
     upVotes: {
       1: {
          id: 1, 
@@ -61,6 +64,7 @@
          answerId: 1
       }
     },
+
 
     downVotes: {
       1: {
@@ -70,21 +74,7 @@
       }
     },
 
-  },
 
-
-  ui: {
-    loading: true/false,
-    modal: true/false
-  },
-
-  errors: {
-    login: ["Incorrect username/password combination"],
-    questionForm: ["Question body cannot be blank"],
-    answerForm: ["Answer body cannot be blank"]
-  },
-
-  session: { currentUserId: 25 }
-  
+  },  
 }
 ```
