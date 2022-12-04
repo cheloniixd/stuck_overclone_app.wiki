@@ -1,4 +1,4 @@
-## Frontend Routes
+# JavaScript Routes
 
 - `/`
   - `Splash`
