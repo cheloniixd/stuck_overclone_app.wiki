@@ -20,6 +20,7 @@
 - `has_many votes`
 
 
+
 ## `questions`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
@@ -40,6 +41,7 @@
 - `has_many votes`
 
 
+
 ## `answers`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
@@ -57,6 +59,7 @@
 - `belongs_to question`
 - `has_many comments`
 - `has_many votes`
+
 
 
 ## `comments`
@@ -80,6 +83,7 @@
 - `belongs_to answer`
 - `belongs_to comment`
 - `has_many comments`
+
 
 
 ## `votes`
