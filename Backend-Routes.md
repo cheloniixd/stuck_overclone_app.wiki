@@ -1,11 +1,9 @@
 # Backend Routes
 
 ## HTML
-
 - `GET /` - `StaticPagesController#root`
 
 ## API Endpoints
-
 ### `users`
 - `GET /api/users` Takes the user to their home page.
 - `POST /api/users` - Sign up a user.
