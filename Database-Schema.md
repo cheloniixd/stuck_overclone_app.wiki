@@ -1,4 +1,4 @@
-# Database Schema
+# PostgreSQL Database Tables Schema
 
 ## `users`
 | column name       | data type | details                   |
