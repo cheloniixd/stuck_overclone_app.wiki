@@ -1,5 +1,5 @@
 # Stuck Overclone Design Documents
-- [Most Viable Product (MVP)](https://github.com/dmurchison/stuck_overclone_app/wiki/MVP)
+- [Minimum Viable Product (MVP)](https://github.com/dmurchison/stuck_overclone_app/wiki/MVP)
 - [PSQL Database Schema](https://github.com/dmurchison/stuck_overclone_app/wiki/Schema)
 - [Sample State](https://github.com/dmurchison/stuck_overclone_app/wiki/Sample-State)
 - [Frontend Routes & Components](https://github.com/dmurchison/stuck_overclone_app/wiki/Frontend-Routes)
