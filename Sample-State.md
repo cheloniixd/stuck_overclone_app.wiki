@@ -1,3 +1,5 @@
+# JavaScript Sample State
+
 ```js
 {
   entities: {
