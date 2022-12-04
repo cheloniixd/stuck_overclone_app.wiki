@@ -1,4 +1,4 @@
-# Backend Routes
+# Backend Rails API Routes
 
 ## HTML
 - `GET /` - `StaticPagesController#root`
