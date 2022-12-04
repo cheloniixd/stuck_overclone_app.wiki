@@ -2,14 +2,13 @@
 The following list contains the minimum viable product features for this web application to make it to production. I will be working on adding some of the bonus features once the app is finished!
 
 ## MVP List
-### 1. User Authentication
+### 1. Heroku Deployment
+- Maintain a full production deployment.
+
+### 2. User Authentication
 - Email user authentication 
 - BCrypt password encryption.
 - Google OmniAuth.
-
-### 2. Heroku Deployment
-- Maintain a full production deployment.
-- Keep psql on heroku
 
 ### 3. Questions & Answers
 - Authorized will be able to post any coding-related questions they like.
